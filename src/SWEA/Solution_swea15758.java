@@ -10,7 +10,6 @@ import java.util.StringTokenizer;
     두 개의 문자열 S와 T가 주어질 때, f(S)=f(T)인지의 여부를 구하기.
  */
 
-
 public class Solution_swea15758 {                   //무한 문자열
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
@@ -23,7 +22,25 @@ public class Solution_swea15758 {                   //무한 문자열
             String str1 = st.nextToken();
             String str2 = st.nextToken();
 
-            sb.append("#").append(t).append(" ").append().append("\n");
+            StringBuilder fs = new StringBuilder();
+            StringBuilder ft = new StringBuilder();
+
+            for(int i = 0; i < str1.length(); i++){
+                ft.append(str2);
+            }
+
+            for(int i = 0; i < str2.length(); i++){
+                fs.append(str1);
+            }
+
+            sb.append("#").append(t).append(" ");
+
+            if(ft.toString().equals(fs.toString())) {
+                sb.append("yes");
+            } else{
+                sb.append("no");
+            }
+            sb.append("\n");
         }
 
         System.out.println(sb.toString());
