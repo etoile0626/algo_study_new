@@ -3,6 +3,7 @@ package SWEA;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.util.Arrays;
 import java.util.StringTokenizer;
 
 /*
@@ -12,6 +13,7 @@ import java.util.StringTokenizer;
  */
 
 public class Solution_swea20728 {                               //공평한 분배 2
+//다시 풀기!!!
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         StringBuilder sb = new StringBuilder();
@@ -22,6 +24,7 @@ public class Solution_swea20728 {                               //공평한 분�
             st = new StringTokenizer(br.readLine());
             int n = Integer.parseInt(st.nextToken());
             int k = Integer.parseInt(st.nextToken());
+            int min = Integer.MAX_VALUE;
             int[] arr = new int[n];
 
             st = new StringTokenizer(br.readLine());
@@ -29,7 +32,14 @@ public class Solution_swea20728 {                               //공평한 분�
                 arr[i] = Integer.parseInt(st.nextToken());
             }
 
-            sb.append("#").append(t).append(" ").append().append("\n");
+            Arrays.sort(arr);
+
+            //미리 정렬해서 비교하기
+            for(int i = 0; i <= n - k; i++){
+                min = Math.min(min, arr[i+k-1] - arr[i]);
+            }
+
+            sb.append("#").append(t).append(" ").append(min).append("\n");
         }
 
         System.out.println(sb.toString());
