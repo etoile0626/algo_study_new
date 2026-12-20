@@ -3,6 +3,7 @@ package SWEA;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.util.StringTokenizer;
 
 /*
     외국 대사와의 대화에서 나오는 모든 이름을 외워달라고 성경이에게 부탁했다.
@@ -22,9 +23,59 @@ public class Solution_swea7675 {                                //통역사 성�
         int T = Integer.parseInt(br.readLine());
         for(int t = 1; t <= T; t++){
             int n = Integer.parseInt(br.readLine());
+            StringTokenizer st;
+            int cnt = 0;                                        //문장 수
+            int[] name = new int[n];                                       //이름 수
 
+            while(cnt < n){
+                st = new StringTokenizer(br.readLine());
 
-            sb.append("#").append(t).append(" ").append().append("\n");
+                while(st.hasMoreTokens()){
+                    String str = st.nextToken();
+                    boolean isEnd = false;                  //문장의 마지막 단어인지 여부
+
+                    char c;                                 //단어의 마지막 글자(문장 마지막인지 점검 용도)
+                    if(str.length() == 1) {
+                        c = str.charAt(0);
+                    } else{
+                        c = str.charAt(str.length() - 1);
+                    }
+
+                    if(c == '.' || c == '!' || c == '?'){
+                        isEnd = true;
+                        str = str.substring(0, str.length()-1);
+                    }
+
+                    boolean flag = true;
+                    for(int i = 0; i < str.length(); i++){
+                        char ch = str.charAt(i);
+
+                        if(i == 0 && (ch < 'A' || ch > 'Z')){
+                            flag = false;
+                            break;
+                        }
+
+                        if(i != 0 && (ch < 'a' || ch > 'z')){
+                            flag = false;
+                            break;
+                        }
+                    }
+
+                    if(flag && !str.isEmpty()){
+                        name[cnt]++;
+                    }
+
+                    if(isEnd){
+                        cnt++;
+                    }
+                }
+            }
+
+            sb.append("#").append(t);
+            for(int i = 0; i < n; i++) {
+                sb.append(" ").append(name[i]);
+            }
+            sb.append("\n");
         }
 
         System.out.println(sb.toString());
