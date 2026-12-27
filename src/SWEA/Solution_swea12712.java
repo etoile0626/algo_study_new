@@ -14,6 +14,48 @@ import java.util.StringTokenizer;
  */
 
 public class Solution_swea12712 {                           //파리퇴치3
+
+    static int n , m;
+    static long max;
+    static int[][] arr;
+    static int[] dx = {0, 0, -1, 1, -1, -1, 1, 1};
+    static int[] dy = {-1, 1, 0, 0, -1, 1, -1, 1};
+
+    static void fly(int x, int y){
+        long sum1 = arr[x][y];                               //+
+        long sum2 = arr[x][y];                               //x
+
+        //+자
+        for(int i = 0; i < m-1; i++) {                      //시작점 제외하고 m-1칸 탐색
+            for (int d = 0; d < 4; d++) {
+                int nx = x + dx[d] * (i+1);
+                int ny = y + dy[d] * (i+1);
+
+                if (nx < 0 || nx >= n || ny < 0 || ny >= n) {
+                    continue;
+                }
+
+                sum1 += arr[nx][ny];
+            }
+        }
+
+        //x자
+        for(int i = 0; i < m-1; i++) {                      //시작점 제외하고 m-1칸 탐색
+            for (int d = 4; d < 8; d++) {
+                int nx = x + dx[d] * (i+1);
+                int ny = y + dy[d] * (i+1);
+
+                if (nx < 0 || nx >= n || ny < 0 || ny >= n) {
+                    continue;
+                }
+
+                sum2 += arr[nx][ny];
+            }
+        }
+
+        max = Math.max(max, Math.max(sum1, sum2));
+    }
+
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         StringBuilder sb = new StringBuilder();
@@ -22,9 +64,10 @@ public class Solution_swea12712 {                           //파리퇴치3
         int T = Integer.parseInt(br.readLine());
         for(int t = 1; t <= T; t++){
             st = new StringTokenizer(br.readLine());
-            int n = Integer.parseInt(st.nextToken());
-            int m = Integer.parseInt(st.nextToken());
-            int[][] arr = new int[n][n];
+            n = Integer.parseInt(st.nextToken());
+            m = Integer.parseInt(st.nextToken());
+            max = 0;
+            arr = new int[n][n];
 
             for(int i = 0; i < n; i++){
                 st = new StringTokenizer(br.readLine());
@@ -34,7 +77,13 @@ public class Solution_swea12712 {                           //파리퇴치3
                 }
             }
 
-            sb.append("#").append(t).append(" ").append().append("\n");
+            for(int i = 0; i < n; i++){
+                for(int j = 0; j < n; j++){
+                    fly(i, j);
+                }
+            }
+
+            sb.append("#").append(t).append(" ").append(max).append("\n");
         }
 
         System.out.println(sb.toString());
